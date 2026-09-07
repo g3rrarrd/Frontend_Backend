@@ -1,40 +1,44 @@
-
 <!DOCTYPE html>
 <html lang="es" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>El Genio Mundialista</title>
+    <title>Multi-Scraper Media Pro — Suite de Extracción y Análisis de Sentimientos</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" crossorigin="anonymous">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" crossorigin="anonymous" />
     <script>
         tailwind.config = {
             darkMode: 'class',
             theme: {
-                screens: {
-                    'sm': '640px',
-                    'md': '768px',
-                    'lg': '1024px',
-                    'xl': '1280px',
-                    '2xl': '1536px',
-                    '3xl': '1080px',
-                    '4k': '2560px',
-                },
                 extend: {
                     colors: {
-                        "primary": "#f5821f",
-                        "secondary": "#f5821f",
-                        "background-dark": "#0a0a0a",
-                        "card-bg": "#1a1a1a",
-                        "danger": "#f20d0d",
-                        "success": "#13ec5b"
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            900: '#0c4a6e'
+                        },
+                        darkBg: '#070B12',
+                        cardBg: '#0F172A',
+                        cardBorder: '#1E293B'
                     },
                     fontFamily: {
-                        "sans": ["Plus Jakarta Sans", "sans-serif"],
-                        "display": ["Space Grotesk", "sans-serif"]
+                        sans: ["Inter", "Plus Jakarta Sans", "sans-serif"],
+                        display: ["Space Grotesk", "sans-serif"]
+                    },
+                    animation: {
+                        fadeIn: 'fadeIn 0.3s ease-in-out'
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(6px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        }
                     }
                 }
             }
@@ -44,9 +48,10 @@
         html, body {
             min-height: 100%;
             width: 100%;
+            background-color: #070B12;
+            color: #F1F5F9;
         }
         body {
-            background-color: #102216;
             margin: 0;
             padding: 0;
             min-height: 100dvh;
@@ -54,26 +59,26 @@
             overflow-x: hidden;
             overflow-y: auto;
             -webkit-tap-highlight-color: transparent;
-            user-select: none;
+            font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
         }
         #root {
             min-height: 100dvh;
             width: 100%;
         }
-        .soccer-pattern {
-            background-image: radial-gradient(#1c271f 1px, transparent 1px);
-            background-size: 20px 20px;
+        /* Scrollbar elegante */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
         }
-        .perspective-1000 {
-            perspective: 1000px;
+        ::-webkit-scrollbar-track {
+            background: #0B0F17;
         }
-        /* Ocultar barra de scroll en listas internas */
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 4px;
         }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
         }
     </style>
 <script type="importmap">
@@ -85,7 +90,6 @@
   }
 }
 </script>
-<link rel="stylesheet" href="/index.css">
 </head>
 <body>
     <div id="root"></div>
